@@ -1,0 +1,21 @@
+Symptom,Disease,Advice,Risk
+Headache,Migraine,Take rest and drink water,Low
+Fever,Flu,Drink fluids and rest,Medium
+Cough,Cold,Use honey and warm water,Low
+Chest Pain,Heart Disease,Consult doctor immediately,High
+Stomach Ache,Food Poisoning,Drink ORS and rest,Medium
+Back Pain,Muscle Strain,Do stretching and apply heat pad,Low
+Sore Throat,Throat Infection,Gargle with warm salt water,Low
+Dizziness,Low Blood Pressure,Lie down and drink water,Medium
+Shortness of Breath,Asthma,Use inhaler and seek help,High
+Nausea,Indigestion,Drink ginger tea and rest,Low
+Vomiting,Stomach Infection,Stay hydrated with ORS,Medium
+High Fever,Dengue,Consult doctor immediately,High
+Joint Pain,Arthritis,Take mild exercise and consult doctor,Medium
+Skin Rash,Allergy,Apply soothing lotion and avoid allergen,Low
+Burning Urination,UTI,Drink water and consult doctor,Medium
+Rapid Heartbeat,Arrhythmia,Consult cardiologist urgently,High
+Ear Pain,Ear Infection,Use warm compress and see doctor,Medium
+Toothache,Dental Cavity,Brush properly and consult dentist,Low
+Weight Loss,Diabetes,Check blood sugar and consult doctor,High
+Swelling,Injury,Apply ice pack and rest,Low

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Male Body Map - Smart Health Adviser</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+<style>
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: Arial, sans-serif;
+    background: #f5f8fa;
+}
+
+/* ===== Header ===== */
+header {
+    background: #0077b6;
+    color: white;
+    padding: 15px 20px;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+header .logo {
+    width: 50px;
+    height: 50px;
+}
+
+header h1 {
+    font-size: 1.8em;
+    margin: 0;
+    font-weight: 600;
+}
+
+/* ===== Body Map Layout ===== */
+.bodymap-main {
+    display: flex;
+    height: calc(100vh - 120px); /* leave space for header/footer */
+}
+
+.left-column {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f5f8fa;
+}
+
+.left-column img {
+    width: 70%;
+    height: 95%;
+    max-height: 95%;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.right-column {
+    flex: 1;
+    background: #ffffff;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+/* ===== Symptom Input ===== */
+.symptom-input {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.symptom-input input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.symptom-input button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    background: #0077b6;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.symptom-input button:hover {
+    background: #0096c7;
+}
+
+#selected-symptoms {
+    list-style: none;
+    padding: 10px;
+    width: 100%;
+    background: #f0f0f0;
+    border-radius: 10px;
+    min-height: 80px;
+    margin-bottom: 20px;
+    overflow-y: auto;
+}
+
+#selected-symptoms li {
+    background: #e9ecef;
+    margin: 5px;
+    padding: 8px;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+.right-column .continue-btn {
+    padding: 12px 25px;
+    background: #0077b6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 30px; /* below symptom list */
+}
+
+.right-column .continue-btn:hover {
+    background: #0096c7;
+}
+
+/* ===== Footer ===== */
+footer {
+    background: #0077b6;
+    color: white;
+    text-align: center;
+    padding: 15px 10px;
+    font-size: 0.9em;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+footer marquee {
+    margin-top: 5px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <!-- Same logo as welcome page -->
+    <svg class="logo" width="80" height="80" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="48" fill="#0077b6" stroke="white" stroke-width="3"/>
+      <path d="M50 70 C40 55, 25 45, 35 30 C45 15, 65 15, 75 30 C85 45, 60 55, 50 70 Z" fill="white"/>
+      <path d="M50 70 C55 80, 65 85, 75 75" stroke="white" stroke-width="3" fill="none"/>
+      <circle cx="77" cy="75" r="4" fill="white"/>
+    </svg>
+    <h1>Smart Health Adviser</h1>
+  </div>
+</header>
+
+
+
+<main class="bodymap-main">
+    <div class="left-column">
+        <img id="body-map-image" src="{{ url_for('static', filename='images/malebodymap.png') }}" alt="Male Body Map">
+    </div>
+
+    <div class="right-column">
+        <div class="symptom-input">
+            <input type="text" id="symptomBar" placeholder="Type a symptom">
+            <button type="button" id="addSymptomBtn">Add</button>
+        </div>
+
+        <ul id="selected-symptoms"></ul>
+        <div id="symptomInputs"></div>
+
+        <button class="continue-btn">Continue</button>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2025 Smart Health Adviser. All Rights Reserved.</p>
+    <marquee behavior="scroll" direction="left" scrollamount="3">
+        Disclaimer: This tool provides general health information and is not a substitute for professional medical advice.
+    </marquee>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Details - Smart Health Adviser</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+  .personal-section {
+    max-width: 500px;
+    margin: 100px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    text-align: center;
+  }
+
+  .personal-section h2 {
+    color: #0077b6;
+    font-weight: 700;
+    margin-bottom: 25px;
+    font-size: 2em;
+  }
+
+  .personal-section input,
+  .personal-section select {
+    width: 80%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+  }
+
+  .continue-btn {
+    background: #0077b6;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: 0.3s;
+  }
+
+  .continue-btn:hover {
+    background: #0096c7;
+    transform: scale(1.05);
+  }
+</style>
+</head>
+<body>
+
+<header style="text-align:center; padding:20px; background:#0077b6; color:white;">
+  <!-- Logo same as welcome page -->
+  <svg class="logo" width="80" height="80" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="48" fill="#0077b6" stroke="white" stroke-width="3"/>
+    <path d="M50 70 C40 55, 25 45, 35 30 C45 15, 65 15, 75 30 C85 45, 60 55, 50 70 Z" fill="white"/>
+    <path d="M50 70 C55 80, 65 85, 75 75" stroke="white" stroke-width="3" fill="none"/>
+    <circle cx="77" cy="75" r="4" fill="white"/>
+  </svg>
+  <h1>Smart Health Adviser</h1>
+</header>
+
+<main class="personal-section">
+  <h2>Personal Details</h2>
+  <form method="POST">
+    <input type="number" name="age" placeholder="Enter your age" required>
+    <select name="gender" required>
+      <option value="">Select Gender</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+    </select>
+    <button type="submit" class="continue-btn">Continue</button>
+  </form>
+</main>
+
+<footer style="background:#0077b6; color:white; text-align:center; padding:10px;">
+  <p>&copy; 2025 Smart Health Adviser. All Rights Reserved.</p>
+  <marquee behavior="scroll" direction="left" scrollamount="3">
+    Disclaimer: This tool provides general health information and is not a substitute for professional medical advice.
+  </marquee>
+</footer>
+
+</body>
+</html>
+

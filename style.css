@@ -1,0 +1,222 @@
+/* ===== General Reset ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Segoe UI", Arial, sans-serif; background: #f5f8fa; color: #333; min-height: 100vh; display: flex; flex-direction: column; }
+
+/* ===== Header ===== */
+header {
+    background: #0077b6;
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+}
+.header-container {
+    display: flex;
+    flex-direction: column; /* stack logo above title */
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+header .logo,
+header .logo-circle {
+    width: 80px;   /* same as welcome page */
+    height: 80px;
+}
+header h1 {
+    font-size: 2em;
+    margin: 0;
+    font-weight: 600;
+}
+
+/* ===== Welcome / Personal Section ===== */
+.personal-section,
+.welcome-section {
+  max-width: 600px;
+  margin: 80px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  text-align: center;
+}
+.personal-section h2,
+.welcome-section h2 { margin-bottom: 15px; font-size: 2em; color: #0077b6; }
+.personal-section p,
+.welcome-section p { margin-bottom: 15px; font-size: 16px; color: #444; }
+
+/* ===== Buttons ===== */
+.continue-btn {
+  background: #0077b6;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 16px;
+  margin-top: 15px;
+  cursor: pointer;
+  border: none;
+  transition: 0.3s;
+}
+.continue-btn:hover { background: #0096c7; transform: scale(1.05); }
+
+/* ===== Footer ===== */
+footer {
+  background-color: #0077b6;
+  color: white;
+  padding: 10px 0;
+  text-align: center;
+}
+footer .disclaimer {
+  font-size: 0.85em;
+  color: white;
+  margin-top: 5px;
+}
+
+/* ===== Personal Form Inputs ===== */
+.personal-section input,
+.personal-section select {
+  width: 80%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+/* ===== Body Map Section ===== */
+.bodymap-main {
+  display: flex;
+  height: calc(100vh - 140px); /* leave space for header/footer */
+  gap: 20px;
+  padding: 20px;
+}
+.left-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow-y: auto;
+}
+.right-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+}
+#body-map-image {
+  width: 90%;      /* slightly wider */
+  max-width: 500px;
+  height: auto;
+  min-height: 600px; /* longer body map */
+  cursor: grab;
+  transition: transform 0.2s;
+}
+.symptom-input {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+.symptom-input input {
+  width: 70%;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+#addSymptomBtn {
+  background: #0077b6;
+  color: white;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+}
+#addSymptomBtn:hover { background: #0096c7; }
+#selected-symptoms {
+  margin-top: 15px;
+  list-style: none;
+  background: #fff;
+  border-radius: 10px;
+  padding: 15px;
+  width: 90%;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+#selected-symptoms li {
+  background: #e9ecef;
+  margin: 5px;
+  padding: 8px 12px;
+  border-radius: 5px;
+  display: inline-block;
+}
+.right-column .continue-btn {
+  margin-top: 20px;
+  width: 150px;
+  text-align: center;
+}
+
+/* ===== Results Page ===== */
+.results-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 25px 30px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+.results-container h2 {
+    color: #0077b6;
+    margin-bottom: 10px;
+    text-align: center;
+}
+.results-container .subtitle {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #555;
+}
+.results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.result-card {
+    background: #f0f8ff;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+.result-card h3 {
+    margin-bottom: 10px;
+    color: #0b74de;
+}
+.result-card p {
+    margin: 5px 0;
+    font-size: 15px;
+}
+.no-results {
+    text-align: center;
+    padding: 30px 10px;
+    background: #ffe6e6;
+    border-radius: 10px;
+    color: #b30000;
+    font-size: 16px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .results-container {
+        margin: 20px;
+        padding: 20px;
+    }
+    .bodymap-main {
+        flex-direction: column;
+        height: auto;
+    }
+    #body-map-image {
+        width: 100%;
+        min-height: 400px;
+    }
+}

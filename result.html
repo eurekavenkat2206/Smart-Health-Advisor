@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Health Adviser - Results</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+/* ===== Reset & Body ===== */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f5f8fa;
+    color: #333;
+}
+
+/* ===== Header ===== */
+header {
+    background: #0077b6;
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+}
+.header-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+header .logo {
+    width: 80px;
+    height: 80px;
+}
+header h1 {
+    font-size: 2em;
+    margin: 0;
+    font-weight: 600;
+}
+
+/* ===== Main Section ===== */
+.bodymap-main {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    min-height: calc(100vh - 140px);
+}
+
+/* Left Column - Typed Symptoms */
+.left-column {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    max-height: calc(100vh - 180px);
+    overflow-y: auto;
+}
+.left-column h3 {
+    color: #0077b6;
+    margin-bottom: 15px;
+}
+.left-column ul {
+    list-style: none;
+    padding: 0;
+}
+.left-column ul li {
+    background: #e9ecef;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+/* Right Column - Results */
+.right-column {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.right-column h2 {
+    color: #0077b6;
+    text-align: center;
+    margin-bottom: 5px;
+}
+.right-column .subtitle {
+    text-align: center;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* Result Cards */
+.results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.result-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: transform 0.2s;
+}
+.result-card:hover {
+    transform: translateY(-3px);
+}
+.result-card h3 {
+    color: #0b74de;
+    margin-bottom: 10px;
+}
+.result-card p {
+    margin: 6px 0;
+    font-size: 15px;
+}
+
+/* No Results */
+.no-results {
+    background: #ffe6e6;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    color: #b30000;
+    font-weight: 500;
+}
+
+/* Continue Button */
+.right-column .continue-btn {
+    align-self: center;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    background: #0077b6;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.right-column .continue-btn:hover {
+    background: #0096c7;
+    transform: scale(1.05);
+}
+
+/* ===== Footer ===== */
+footer {
+    background: #0077b6;
+    color: white;
+    text-align: center;
+    padding: 15px 10px;
+    font-size: 0.9em;
+}
+footer .disclaimer {
+    margin-top: 5px;
+    font-size: 0.85em;
+    line-height: 1.3;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+    .bodymap-main {
+        flex-direction: column;
+    }
+    .left-column, .right-column {
+        flex: 1;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <svg class="logo" width="80" height="80" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="48" fill="#0077b6" stroke="white" stroke-width="3"/>
+      <path d="M50 70 C40 55, 25 45, 35 30 C45 15, 65 15, 75 30 C85 45, 60 55, 50 70 Z" fill="white"/>
+      <path d="M50 70 C55 80, 65 85, 75 75" stroke="white" stroke-width="3" fill="none"/>
+      <circle cx="77" cy="75" r="4" fill="white"/>
+    </svg>
+    <h1>Smart Health Adviser</h1>
+  </div>
+</header>
+
+<main class="bodymap-main">
+  <!-- Left Column -->
+  <div class="left-column">
+    <h3>Your Typed Symptoms</h3>
+    <ul>
+      {% for symptom in symptoms %}
+        <li>{{ symptom }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <!-- Right Column -->
+  <div class="right-column">
+    <h2>Conditions that match your symptoms</h2>
+    <p class="subtitle">Understanding your results</p>
+
+    {% if results %}
+      <div class="results-list">
+        {% for item in results %}
+        <div class="result-card">
+          <h3>{{ item.disease }}</h3>
+          <p><strong>Symptom:</strong> {{ item.symptom }}</p>
+          <p><strong>Risk Level:</strong> {{ item.risk }}</p>
+          <p><strong>Advice:</strong> {{ item.advice }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="no-results">
+        <h3>No matching conditions found for your symptoms.</h3>
+        <p>Please check your input or try again with different symptoms.</p>
+      </div>
+    {% endif %}
+
+    <a href="/" class="continue-btn">Back to Home</a>
+  </div>
+</main>
+
+<footer>
+  <p>© 2025 Smart Health Adviser. All Rights Reserved.</p>
+  <marquee behavior="scroll" direction="left" scrollamount="3">
+    Disclaimer: This information is for educational purposes only and is not a substitute for professional medical advice.
+  </marquee>
+</footer>
+
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Health Adviser</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+  /* ===== Welcome Section ===== */
+  .welcome-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      max-width: 700px;
+      margin: 100px auto;
+      padding: 40px;
+      background: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      gap: 15px; /* spacing between elements */
+  }
+
+  .welcome-section h2 {
+      margin-bottom: 10px;
+      font-weight: 800; /* slightly bolder */
+      color: #0077b6;
+  }
+
+  .welcome-section p {
+      font-weight: 600; /* bolder text */
+      color: #000;
+      margin: 0; /* no extra space between lines */
+  }
+
+  .welcome-section .continue-btn {
+      margin-top: 40px; /* move button lower */
+      padding: 14px 30px;
+      font-size: 18px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <svg class="logo" width="80" height="80" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="48" fill="#0077b6" stroke="white" stroke-width="3"/>
+    <path d="M50 70 C40 55, 25 45, 35 30 C45 15, 65 15, 75 30 C85 45, 60 55, 50 70 Z" fill="white"/>
+    <path d="M50 70 C55 80, 65 85, 75 75" stroke="white" stroke-width="3" fill="none"/>
+    <circle cx="77" cy="75" r="4" fill="white"/>
+  </svg>
+  <h1>Smart Health Adviser</h1>
+</header>
+
+<main class="welcome-section">
+  <h2>Welcome!</h2>
+  <p>Your trusted companion for a healthy lifestyle.</p>
+  <p>Providing reliable guidance, self-care tips, and symptom insights.</p>
+  <p>Empowering you to take proactive steps for better health every day.</p>
+  <a href="{{ url_for('personal') }}" class="continue-btn">Continue</a>
+</main>
+
+<footer>
+  <p>&copy; 2025 Smart Health Adviser. All rights reserved.</p>
+  <marquee behavior="scroll" direction="left" scrollamount="3" class="disclaimer">
+    Disclaimer: This tool provides general health information and is not a substitute for professional medical advice.
+  </marquee>
+</footer>
+</body>
+</html>
